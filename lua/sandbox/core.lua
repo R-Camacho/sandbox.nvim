@@ -31,6 +31,7 @@ function M.load(plugin)
 		vim.notify("Cloning " .. plugin .. " into sandbox...")
 		local ok = clone(plugin, plugin_path)
 		if not ok then
+	        vim.fn.delete(config.install_path, "rf")
 			return
 		end
 	end
